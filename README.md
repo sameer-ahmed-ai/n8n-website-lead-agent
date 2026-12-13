@@ -4,6 +4,8 @@ An **n8n automation** that handles website leads for
 [Sameer AI Agents Agency](https://sameer-ai-agency.vercel.app) from start to finish —
 no lead waits for a manual reply.
 
+![Website Lead Agent workflow](screenshots/n8n-workflow.png)
+
 ## What it does
 
 When a visitor submits the website contact form (or gives their details to the
