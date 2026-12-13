@@ -1,0 +1,288 @@
+{
+  "name": "Sameer AI Agency - Website Lead Agent v3 Email Auto-Reply",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Sameer AI Agency \u2014 Website Lead Agent v3\n\nLead score ho kar Google Sheet mein save hoti hai, client ko auto-reply email jata hai (agar email diya ho), aur Sameer ko foran alert email milta hai jis mein lead ki details aur client ko bheja gaya jawab hota hai.\n\nPehli dafa dono Gmail nodes aur Google Sheets node par click karke apna Google account connect karein, phir **Publish** karein.",
+        "height": 220,
+        "width": 420
+      },
+      "id": "sticky-1",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "website-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Website Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "YOUR_WEBHOOK_ID"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Website/chatbot lead ko score karta hai aur auto-reply tayyar karta hai\nconst lead = $input.first().json.body ?? $input.first().json;\n\nconst name = String(lead.name || '').trim();\nconst email = String(lead.email || '').trim();\nconst phone = String(lead.phone || '').trim().replace(/^\\+/, '');\nconst service = String(lead.service || '').trim();\nconst plan = String(lead.plan || '').trim();\nconst message = String(lead.message || '').trim();\nconst source = String(lead.source || 'website-form').trim();\n\nlet score = 0;\nif (name) score += 20;\nif (email.includes('@')) score += 20;\nif (phone) score += 20;\nif (service) score += 15;\nif (message.length > 20) score += 10;\nif (/professional|enterprise/i.test(plan)) score += 15;\n\nconst quality = score >= 80 ? 'HOT' : score >= 50 ? 'WARM' : 'COLD';\nconst firstName = name ? name.split(/\\s+/)[0] : 'there';\nconst serviceText = service || 'our AI agent services';\nconst planText = plan ? ` on the ${plan} plan` : '';\n\nlet replyText = '';\nif (quality === 'HOT') {\n  replyText = `Hi ${firstName},\\n\\nThanks for contacting Sameer AI Agents Agency. I saw you're interested in ${serviceText}${planText}. I'd love to understand your business goal so we can suggest the right setup.\\n\\nAre you available for a free 15-minute consultation today or tomorrow? Please reply with a time that suits you.\\n\\nBest regards,\\nSameer AI Agents Agency\\nWhatsApp: +92 332 1794155`;\n} else if (quality === 'WARM') {\n  replyText = `Hi ${firstName},\\n\\nThanks for your enquiry about ${serviceText}. To recommend the best option, could you share a little about your business and what you'd like the AI agent to handle?\\n\\nWe can then arrange a free consultation and discuss the next steps.\\n\\nBest regards,\\nSameer AI Agents Agency\\nWhatsApp: +92 332 1794155`;\n} else {\n  replyText = `Hi ${firstName},\\n\\nThanks for contacting Sameer AI Agents Agency about ${serviceText}. Whenever you're ready, we can arrange a free consultation to discuss your requirements and suitable options.\\n\\nJust reply to this email and we'll take it from there.\\n\\nBest regards,\\nSameer AI Agents Agency\\nWhatsApp: +92 332 1794155`;\n}\n\nreturn [{\n  json: {\n    receivedAt: new Date().toISOString(),\n    name, email, phone, service, plan, message,\n    score, quality,\n    nextStep: quality === 'HOT'\n      ? 'Is lead ko foran WhatsApp par jawab dein'\n      : 'Is lead ko aaj ke andar jawab dein',\n    source,\n    replyText\n  }\n}];"
+      },
+      "id": "code-1",
+      "name": "Lead Score Karo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-1",
+              "leftValue": "={{ $json.quality }}",
+              "rightValue": "HOT",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-1",
+      "name": "Hot Lead Hai?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, message: 'Shukriya! Aap ki request mil gayi hai, hum jald rabta karein ge.', quality: $json.quality, score: $json.score }) }}",
+        "options": {}
+      },
+      "id": "respond-hot",
+      "name": "Hot Lead Jawab",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, message: 'Shukriya! Aap ki request mil gayi hai, hum jald rabta karein ge.', quality: $json.quality, score: $json.score }) }}",
+        "options": {}
+      },
+      "id": "respond-normal",
+      "name": "Normal Lead Jawab",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "google-sheet-1",
+      "name": "Google Sheet Mein Save Karo",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        760,
+        480
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "email-cond",
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fc2de5ee-f9de-4e68-86a0-cef032c2c50e",
+      "name": "Client Email Hai?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        760,
+        680
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "=Thanks for contacting Sameer AI Agents Agency",
+        "message": "={{ $json.replyText }}",
+        "options": {}
+      },
+      "id": "2833f52c-d9f3-4d37-aa9c-0be0b7dea196",
+      "name": "Client Ko Auto-Reply Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1020,
+        620
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "your-email@example.com",
+        "subject": "=New {{ $json.quality }} lead ({{ $json.score }}/100): {{ $json.name || \"Website lead\" }}",
+        "message": "=Nayi lead ayi hai.\n\nSource: {{ $json.source }}\nName: {{ $json.name }}\nEmail: {{ $json.email }}\nPhone: {{ $json.phone }}\nService: {{ $json.service }}\nPlan: {{ $json.plan }}\nMessage: {{ $json.message }}\nScore: {{ $json.score }}/100\nQuality: {{ $json.quality }}\nNext step: {{ $json.nextStep }}\n\nClient ko auto-reply email mein ye jawab bheja gaya hai (agar client ne email diya tha):\n---\n{{ $json.replyText }}\n---\n\nGoogle Sheet: https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit",
+        "options": {}
+      },
+      "id": "0023b406-6126-465a-a6b9-89e545673415",
+      "name": "Sameer Ko Foran Alert Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        760,
+        900
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Website Form Webhook": {
+      "main": [
+        [
+          {
+            "node": "Lead Score Karo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Score Karo": {
+      "main": [
+        [
+          {
+            "node": "Hot Lead Hai?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Google Sheet Mein Save Karo",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Client Email Hai?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Sameer Ko Foran Alert Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hot Lead Hai?": {
+      "main": [
+        [
+          {
+            "node": "Hot Lead Jawab",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Normal Lead Jawab",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Client Email Hai?": {
+      "main": [
+        [
+          {
+            "node": "Client Ko Auto-Reply Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
