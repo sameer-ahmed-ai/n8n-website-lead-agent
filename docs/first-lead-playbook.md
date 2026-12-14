@@ -1,60 +1,60 @@
-# Pehli Lead Aye To Kya Karna Hai — Sameer AI Agents Agency
+# What to Do When the First Lead Arrives — Sameer AI Agents Agency
 
-- Ye playbook us din ke liye hai jab pehli asal lead aye
-- System pehle se live hai, aap ko sirf sahi waqt par sahi jawab dena hai
-- Bhejna hamesha aap ke apne hath mein rahe ga
+- This playbook is for the day the first real lead arrives
+- The system is already live; you only need to reply at the right time with the right message
+- Sending always stays in your own hands
 
-## Lead aate hi khud kya hoga
+## What happens automatically when a lead arrives
 
-- Website form ya chatbot wali lead Lead Agent mein jayegi
-- Lead score hogi: **HOT / WARM / COLD**
-- Lead Google Sheet **"Sameer AI Agency - Website Leads"** mein save hogi
-- Client ne email diya ho to usay us ke naam, service aur plan ke mutabiq **auto-reply email** jayega
-- Aap ko **foran alert email** mile ga:
-  - Lead ki details
-  - Source: form ya chatbot
-  - Score aur HOT/WARM/COLD
-  - Client ko bheja gaya exact jawab
-- Roz subah **10:09 AM PKT** ke aas paas wala WhatsApp check backup hai, asal khabar alert email se foran mile gi
+- A lead from the website form or the chatbot goes into the Lead Agent
+- The lead is scored: **HOT / WARM / COLD**
+- The lead is saved in the Google Sheet **"Sameer AI Agency - Website Leads"**
+- If the client gave an email, they receive an **auto-reply email** personalised with their name, service and plan
+- You receive an **instant alert email**:
+  - The lead's details
+  - Source: form or chatbot
+  - Score and HOT/WARM/COLD
+  - The exact reply sent to the client
+- The WhatsApp check at around **10:09 AM PKT** every morning is only a backup; the real news arrives instantly by alert email
 
-## Ek zaroori gap yaad rakhein
+## One important gap to remember
 
-- Jis client ne **sirf phone diya, email nahi**, usay auto-reply email nahi jayega
-- Aisi lead par alert email hi aap ka signal hai
-- Us client ko aap ko khud **WhatsApp par pehla jawab** bhejna hoga
-- Direct WhatsApp par aane walay client ko bhi abhi auto-reply nahi jata — wo Phase 2 (WhatsApp Business API) hai
+- A client who gave **only a phone number, no email**, will not receive the auto-reply email
+- For such a lead, the alert email is your signal
+- You must send that client the **first reply yourself on WhatsApp**
+- A client who messages directly on WhatsApp also does not get an auto-reply yet — that is Phase 2 (WhatsApp Business API)
 
-## Alert mile to pehle 15 minute
+## The first 15 minutes after an alert
 
-- Alert email khol kar 3 cheezein dekhein:
-  - **Quality:** HOT, WARM ya COLD
-  - **Source:** form ya chatbot
-  - **Contact:** email hai ya sirf phone
-- Client ko auto-reply gaya hai ya nahi, alert mein likha hoga
-- Phir quality ke mutabiq jawab dein:
-  - **HOT:** foran, usi waqt — free 15-minute consultation ka time poochein
-  - **WARM:** usi din — business ki thori detail poochein, phir consultation rakhein
-  - **COLD:** polite jawab — jab ready hon, consultation ki dawat dein
-- Jawab ke ready templates **lead-reply-templates.md** mein hain
-- Sirf **[Name] / [Service] / [Plan]** bharna hai
-- Ya Muse ko lead ki details bhej dein, bhara hua draft bana dunga
+- Open the alert email and check 3 things:
+  - **Quality:** HOT, WARM or COLD
+  - **Source:** form or chatbot
+  - **Contact:** email, or only a phone number
+- The alert says whether the client received the auto-reply or not
+- Then reply according to the quality:
+  - **HOT:** immediately, right away — ask for a time for the free 15-minute consultation
+  - **WARM:** the same day — ask for a little detail about the business, then book the consultation
+  - **COLD:** a polite reply — invite them to a consultation whenever they are ready
+- Ready-made reply templates are in **lead-reply-templates.md**
+- You only need to fill in **[Name] / [Service] / [Plan]**
+- Or send Muse the lead's details and a filled-in draft will be prepared for you
 
-## Baat cheet ke rules
+## Rules for the conversation
 
-- Pricing asal wali: **Starter $999/mo · Professional $2,499/mo · Enterprise custom**
-- Discount ka wada nahi karna
-- Payment account number message mein nahi bhejna — payment free consultation mein discuss hogi
-- Pehla maqsad sirf ek hai: **free 15-minute consultation ka time fix karna**
-- Client time de de to usi waqt confirm karein aur apne calendar mein likh lein
+- Real pricing: **Starter $999/mo · Professional $2,499/mo · Enterprise custom**
+- Do not promise a discount
+- Do not send payment account numbers in a message — payment is discussed in the free consultation
+- The first goal is only one thing: **fixing a time for the free 15-minute consultation**
+- If the client gives a time, confirm it right away and write it in your calendar
 
-## Agar jawab na aye
+## If there is no reply
 
-- **2 din** baad sirf **ek** follow-up bhejein (template file mein hai)
-- Us ke baad chase nahi karna — lead Sheet mein mehfooz hai
-- Nayi lead aye to yehi playbook dobara use karein
+- After **2 days**, send only **one** follow-up (it is in the template file)
+- Do not chase after that — the lead is safe in the Sheet
+- When a new lead arrives, use this same playbook again
 
-## Sheet ke baray mein
+## About the Sheet
 
-- Sheet abhi saaf hai, sirf header hai — pehli asal lead pehli row mein ayegi
-- Column names chhote (lowercase) hi rehne dein, taake agent sahi save karta rahe
-- Sheet mein kuch delete ya rename na karein
+- The Sheet is clean right now, only the header row — the first real lead will come in the first row
+- Keep the column names lowercase, so the agent keeps saving correctly
+- Do not delete or rename anything in the Sheet
